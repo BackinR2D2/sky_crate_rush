@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ro">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sky Crate Rush</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1218'/%3E%3Crect x='16' y='16' width='32' height='32' rx='8' fill='%23f0b35e'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="scene"></div>
+
+    <div class="hud">
+      <section class="panel score-panel">
+        <h1>Sky Crate Rush</h1>
+        <div class="score-grid">
+          <div class="stat">
+            <span>Scor</span>
+            <strong id="scoreValue">0</strong>
+          </div>
+          <div class="stat">
+            <span>Best</span>
+            <strong id="bestValue">0</strong>
+          </div>
+          <div class="stat">
+            <span>Inaltime</span>
+            <strong id="heightValue">0 m</strong>
+          </div>
+        </div>
+        <div id="statusText" class="status-text">Gaseste ritmul si urca.</div>
+      </section>
+
+      <section class="panel control-panel">
+        <h2>Control</h2>
+
+        <label class="control-row" for="lightRange">
+          <span>Lumina</span>
+          <span id="lightValue">0.95</span>
+        </label>
+        <input id="lightRange" type="range" min="0.45" max="1.4" step="0.01" value="0.95" />
+
+        <label class="control-row" for="cameraRange">
+          <span>Camera</span>
+          <span id="cameraValue">9</span>
+        </label>
+        <input id="cameraRange" type="range" min="6" max="13" step="1" value="9" />
+
+        <label class="control-row" for="particleRange">
+          <span>Particule</span>
+          <span id="particleValue">90</span>
+        </label>
+        <input id="particleRange" type="range" min="40" max="180" step="1" value="90" />
+
+        <label class="toggle-row" for="shadowToggle">
+          <span>Umbre</span>
+          <input id="shadowToggle" type="checkbox" checked />
+        </label>
+
+        <button id="restartButton" type="button">Restart</button>
+      </section>
+    </div>
+
+    <div class="bottom-bar">
+      <span>WASD sau sageti pentru miscare, Space pentru salt, click + drag pe drone, Q / E pentru rotire, R restart</span>
+      <span id="droneText">Drone libera</span>
+    </div>
+
+    <div id="gameOverCard" class="game-over hidden">
+      <p class="eyebrow">Runda incheiata</p>
+      <h2>Ai cazut</h2>
+      <p>Scor: <strong id="finalScoreValue">0</strong></p>
+      <p>Best: <strong id="finalBestValue">0</strong></p>
+      <button id="retryButton" type="button">Incearca din nou</button>
+    </div>
+
+    <script type="module" src="/script.js"></script>
+  </body>
+</html>
